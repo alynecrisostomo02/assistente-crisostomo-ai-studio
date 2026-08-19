@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '.sync/final-aistudio.zip.b64'
+      - '.sync/READY'
 
 permissions:
   contents: write
@@ -18,11 +18,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Decode and import final ZIP
+      - name: Rebuild ZIP and import project
         shell: bash
         run: |
           set -euo pipefail
-          base64 --decode .sync/final-aistudio.zip.b64 > /tmp/final-aistudio.zip
+          cat .sync/final-aistudio.zip.b64.part* > /tmp/final-aistudio.zip.b64
+          base64 --decode /tmp/final-aistudio.zip.b64 > /tmp/final-aistudio.zip
           unzip -o /tmp/final-aistudio.zip -d .
           rm -rf .sync
 
